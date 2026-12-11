@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ashrith Sriram Raju — Network Engineer</title>
 <meta name="description" content="Network & Cloud Infrastructure Engineer. NUS M.S. EE. OCI Certified. Submarine cable & DWDM systems exposure at Airtel CLS.">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #080c14;
@@ -18,7 +17,7 @@
   --amber: #f59e0b;
   --green: #10b981;
   --text: #d4e0f0;
-  --muted: #5a7a9a;
+  --muted: #99abc0;
   --white: #eef4ff;
 }
 
@@ -29,213 +28,13 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'DM Mono', monospace;
+  font-family: system-ui, sans-serif;
   overflow-x: hidden;
-  cursor: crosshair;
-}
 
-/* ── ANIMATED BACKGROUND ─────────────────────────────── */
-.bg-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.bg-layer::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 70% 50% at 50% 110%, rgba(0,100,180,0.18) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 30% at 10% 20%, rgba(0,200,255,0.04) 0%, transparent 50%),
-    radial-gradient(ellipse 30% 25% at 90% 70%, rgba(0,200,255,0.03) 0%, transparent 50%);
-}
-
-/* Submarine cable lines */
-.cable {
-  position: absolute;
-  height: 1px;
-  width: 100%;
-  overflow: hidden;
-}
-
-.cable::after {
-  content: '';
-  position: absolute;
-  height: 1px;
-  width: 100%;
-  background: linear-gradient(90deg,
-    transparent 0%,
-    rgba(0,200,255,0.0) 20%,
-    rgba(0,200,255,0.25) 50%,
-    rgba(0,200,255,0.0) 80%,
-    transparent 100%
-  );
-  animation: cable-pulse var(--dur, 6s) var(--delay, 0s) ease-in-out infinite;
-}
-
-.cable:nth-child(1) { top: 18%; --dur: 7s; --delay: 0s; }
-.cable:nth-child(2) { top: 42%; --dur: 9s; --delay: 2s; }
-.cable:nth-child(3) { top: 67%; --dur: 6s; --delay: 4s; }
-.cable:nth-child(4) { top: 85%; --dur: 8s; --delay: 1s; }
-
-@keyframes cable-pulse {
-  0% { opacity: 1; transform: translateX(-100%); }
-  30% { opacity: 1; }
-  70% { opacity: 1; }
-  100% { opacity: 1; transform: translateX(100%); }
-}
-
-/* ── NAVIGATION ─────────────────────────────────────── */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  padding: 20px 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(26,38,64,0.6);
-  backdrop-filter: blur(20px);
-  background: rgba(8,12,20,0.7);
-}
-
-.nav-logo {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--pulse);
-}
-
-.nav-links {
-  display: flex;
-  gap: 36px;
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.nav-links a:hover { color: var(--text); }
-
-/* ── HERO ────────────────────────────────────────────── */
-#hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: 120px 48px 80px;
-  position: relative;
-  z-index: 1;
-}
-
-.hero-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-.hero-eyebrow {
-  font-size: 10px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  color: var(--pulse);
-  margin-bottom: 24px;
-  opacity: 1;
-  /*animation: up 0.6s 0.1s ease forwards;*/
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.hero-eyebrow::before {
-  content: '';
-  width: 32px;
-  height: 1px;
-  background: var(--pulse);
-}
-
-.hero-name {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(3rem, 7vw, 6rem);
-  font-weight: 800;
-  color: var(--white);
-  line-height: 0.95;
-  margin-bottom: 24px;
-  opacity: 1;
-  /*animation: up 0.6s 0.2s ease forwards;*/
-  letter-spacing: -2px;
-}
-
-.hero-name span {
-  color: var(--pulse);
-  display: block;
-}
-
-.hero-role {
-  font-family: 'Instrument Serif', serif;
-  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-  color: var(--muted);
-  margin-bottom: 48px;
-  opacity: 1;
-  /*animation: up 0.6s 0.3s ease forwards;*/
-  font-style: italic;
-  max-width: 600px;
-  line-height: 1.6;
-}
-
-.hero-stats {
-  display: flex;
-  gap: 0;
-  margin-bottom: 56px;
-  opacity: 1;
-  /*animation: up 0.6s 0.4s ease forwards;*/
-  flex-wrap: wrap;
-}
-
-.hstat {
-  padding: 20px 36px 20px 0;
-  margin-right: 36px;
-  border-right: 1px solid var(--border2);
-}
-
-.hstat:last-child { border-right: none; }
-
-.hstat-num {
-  font-family: 'Syne', sans-serif;
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: var(--pulse);
-  line-height: 1;
-  margin-bottom: 6px;
-}
-
-.hstat-label {
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--muted);
-  max-width: 120px;
-  line-height: 1.5;
-}
-
-.hero-cta {
-  display: flex;
-  gap: 16px;
-  opacity: 1;
-  /*animation: up 0.6s 0.5s ease forwards;*/
-  flex-wrap: wrap;
 }
 
 .btn-primary {
-  font-family: 'DM Mono', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -252,7 +51,7 @@ nav {
 .btn-primary:hover { background: #00e5ff; }
 
 .btn-secondary {
-  font-family: 'DM Mono', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -296,7 +95,7 @@ section {
 }
 
 .section-title {
-  font-family: 'Syne', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: clamp(1.8rem, 4vw, 3rem);
   font-weight: 700;
   color: var(--white);
@@ -319,7 +118,7 @@ section {
 }
 
 .about-text p {
-  font-family: 'Instrument Serif', serif;
+  font-family: Georgia, serif;
   font-size: 1.15rem;
   line-height: 1.8;
   color: var(--text);
@@ -398,7 +197,7 @@ section {
 }
 
 .exp-company {
-  font-family: 'Syne', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--white);
@@ -413,7 +212,7 @@ section {
 .exp-content {}
 
 .exp-title {
-  font-family: 'Syne', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--white);
@@ -429,7 +228,7 @@ section {
 }
 
 .exp-bullets li {
-  font-family: 'Instrument Serif', serif;
+  font-family: Georgia, serif;
   font-size: 1rem;
   line-height: 1.7;
   color: var(--text);
@@ -442,7 +241,7 @@ section {
   position: absolute;
   left: 0;
   color: var(--pulse);
-  font-family: 'DM Mono', monospace;
+  font-family: system-ui, sans-serif;
   font-size: 12px;
   top: 4px;
 }
@@ -517,7 +316,7 @@ section {
 }
 
 .project-name {
-  font-family: 'Syne', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--white);
@@ -526,7 +325,7 @@ section {
 }
 
 .project-desc {
-  font-family: 'Instrument Serif', serif;
+  font-family: Georgia, serif;
   font-size: 0.95rem;
   line-height: 1.7;
   color: var(--muted);
@@ -569,7 +368,7 @@ section {
   position: absolute;
   bottom: 24px;
   right: 32px;
-  font-family: 'Syne', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 5rem;
   font-weight: 800;
   color: rgba(0,200,255,0.04);
@@ -585,7 +384,7 @@ section {
 }
 
 .blog-title {
-  font-family: 'Syne', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--white);
@@ -595,7 +394,7 @@ section {
 }
 
 .blog-excerpt {
-  font-family: 'Instrument Serif', serif;
+  font-family: Georgia, serif;
   font-size: 1rem;
   line-height: 1.75;
   color: var(--muted);
@@ -629,7 +428,7 @@ section {
 }
 
 .blog-soon-text {
-  font-family: 'Instrument Serif', serif;
+  font-family: Georgia, serif;
   font-style: italic;
   color: var(--muted);
   font-size: 1rem;
@@ -727,7 +526,7 @@ section {
 }
 
 .contact-title {
-  font-family: 'Syne', sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: clamp(2rem, 5vw, 4rem);
   font-weight: 800;
   color: var(--white);
@@ -742,7 +541,7 @@ section {
 }
 
 .contact-sub {
-  font-family: 'Instrument Serif', serif;
+  font-family: Georgia, serif;
   font-style: italic;
   font-size: 1.1rem;
   color: var(--muted);
@@ -781,93 +580,36 @@ footer {
   color: var(--muted);
 }
 
-/* ── ANIMATIONS ─────────────────────────────────────── */
-@keyframes up {
-  from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.reveal {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ── RESPONSIVE ─────────────────────────────────────── */
 @media (max-width: 768px) {
-  nav { padding: 16px 24px; }
-  .nav-links { display: none; }
-  #hero { padding: 100px 24px 60px; }
   section { padding: 60px 24px; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .exp-item { grid-template-columns: 1fr; gap: 16px; }
-  .hero-stats { gap: 0; }
-  .hstat { padding: 16px 24px 16px 0; margin-right: 24px; }
   .blog-featured { padding: 32px 24px; }
   footer { padding: 24px; }
 }
 </style>
+<link rel="stylesheet" href="home.css">
 </head>
-<body>
-
-<!-- Background -->
-<div class="bg-layer">
-  <div class="cable"></div>
-  <div class="cable"></div>
-  <div class="cable"></div>
-  <div class="cable"></div>
-</div>
-
-<!-- Nav -->
-<nav>
-  <div class="nav-logo">ASR // Network Engineer</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#blog">Blog</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<body id="top">
+<nav aria-label="Main">
+  <a class="brand" href="#top">Ashrith Sriram Raju</a>
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
 </nav>
-
-<!-- Hero -->
-<div id="hero">
-  <div class="hero-inner">
-    <div class="hero-eyebrow">Network & Cloud Infrastructure Engineer</div>
-    <h1 class="hero-name">
-      Ashrith<br>
-      <span>Sriram Raju</span>
-    </h1>
-    <p class="hero-role">
-      M.S. Electrical Engineering · National University of Singapore<br>
-      OCI Certified · Submarine Cable & DWDM Systems · Backbone Infrastructure
-    </p>
-    <div class="hero-stats">
-      <div class="hstat">
-        <div class="hstat-num">95%</div>
-        <div class="hstat-label">of internet traverses submarine cables</div>
-      </div>
-      <div class="hstat">
-        <div class="hstat-num">4×</div>
-        <div class="hstat-label">cloud & networking certifications</div>
-      </div>
-      <div class="hstat">
-        <div class="hstat-num">2</div>
-        <div class="hstat-label">engineering internships</div>
-      </div>
-    </div>
-    <div class="hero-cta">
-      <a href="Ashrith_Resume_Final.pdf" class="btn-primary" download>Download Resume</a>
-      <a href="#contact" class="btn-secondary">Get in Touch</a>
-    </div>
+<main>
+<header>
+  <p class="role">Network &amp; infrastructure engineer</p>
+  <h1>From ocean floors<br>to data centers.</h1>
+  <p class="intro">I’m Ashrith. I’ve monitored subsea cables in Chennai and built software to help network operators trace faults.</p>
+  <div class="actions">
+    <a href="#projects">Explore my work</a>
+    <a href="_Resume_.docx" download>Résumé ↓</a>
   </div>
-</div>
-
+  <canvas aria-hidden="true"></canvas>
+</header>
+<script src="fiber.js" defer></script>
 <!-- About -->
 <section id="about">
   <div class="section-label">About</div>
@@ -875,8 +617,7 @@ footer {
   <div class="about-grid">
     <div class="about-text reveal">
       <p>
-        I'm a final-year M.S. Electrical Engineering student at NUS Singapore,
-        graduating June 2026. My path into networking wasn't linear —
+        I earned my M.S. in Electrical Engineering at NUS Singapore. My path into networking wasn't linear —
         it started with hardware at DRDO and found its direction inside
         <em>Airtel's Cable Landing Station in Chennai.</em>
       </p>
@@ -1117,29 +858,25 @@ footer {
 <section id="contact">
   <div class="contact-availability">
     <div class="contact-dot"></div>
-    Available for roles from June 2026
+    Open to network operations roles
   </div>
   <h2 class="contact-title">Let's build<br><em>backbone infrastructure</em><br>together.</h2>
   <p class="contact-sub">
-    Based in Singapore · M.S. EE graduating June 2026<br>
-    EP sponsorship required upon graduation
+    Rajkot, India · M.S. Electrical Engineering, NUS
+
   </p>
   <div class="contact-links">
-    <a href="/cdn-cgi/l/email-protection#f587949f8094869dc6c4c4c2b59298949c99db969a98" class="btn-primary"><span class="__cf_email__" data-cfemail="9eecfff4ebffedf6adafafa9def9f3fff7f2b0fdf1f3">[email&#160;protected]</span></a>
+    <a class="btn-primary" href="mailto:rajuash3117@gmail.com">Email me</a>
     <a href="https://www.linkedin.com/in/ashrith-sriram-raju-nadimpalli-108116218/" target="_blank" class="btn-secondary">LinkedIn</a>
     <a href="https://github.com/ASHRITH31" target="_blank" class="btn-secondary">GitHub</a>
   </div>
 </section>
 
 <!-- Footer -->
+</main>
 <footer>
   <div class="footer-left">© 2026 Ashrith Sriram Raju Nadimpalli</div>
   <div class="footer-right">Built with HTML · Hosted on GitHub Pages</div>
 </footer>
-
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
+</body>
+</html>
