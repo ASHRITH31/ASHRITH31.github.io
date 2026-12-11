@@ -25,6 +25,7 @@
     <a href="_Resume_.docx" download>Résumé ↓</a>
   </div>
   <canvas aria-hidden="true"></canvas>
+  <button id="motion" hidden>Pause animation</button>
 </header>
 <script src="fiber.js" defer></script>
 <section id="about">
@@ -43,7 +44,8 @@
           <small>Python · Streamlit · pytest</small>
           <h3>NOC Alarm Triage</h3>
           <p>I built a tool that groups alarms by network topology and time. Operators can see the suspected cause, confidence, affected services and a suggested next step.</p>
-          <a href="https://noc-alarm-triage.streamlit.app/">Run the demo ↗</a>
+          <details><summary>Trace the fiber cut</summary><p>The same break can trigger loss-of-signal alarms on a span and service alarms farther downstream. In this simulation, 167 alarms share a suspected cause. Check the span first, then review which services depend on it.</p></details>
+        <a href="https://noc-alarm-triage.streamlit.app/">Run the demo ↗</a>
           <a href="https://github.com/ASHRITH31/NOC-Alarm-Triage">View code ↗</a>
         </div>
         <figure>
@@ -56,6 +58,7 @@
         <small>Network diagnostics</small>
         <h3>Stack Doctor</h3>
         <p>When a site won’t load, where did the connection fail? Trace the request from DNS through TLS to HTTP in 11 saved scenarios.</p>
+        <details><summary>Inspect a failed connection</summary><label>Example fault <select id="fault"><option>Expired certificate</option><option>Unknown hostname</option><option>Connection refused</option></select></label><output for="fault" aria-live="polite">DNS and TCP succeeded. TLS stopped at certificate verification, before HTTP. Check the certificate expiry date.</output></details>
         <a href="https://ashrith31.github.io/stack-doctor/">Try a scenario ↗</a>
         <a href="https://github.com/ASHRITH31/stack-doctor">View code ↗</a>
       </article>
@@ -63,12 +66,14 @@
         <small>Cisco Packet Tracer</small>
         <h3>MiniNet-IX</h3>
         <p>I built a simulated internet exchange to practice routing between networks. The published exercises walk through IP addressing and static routes.</p>
+        <details><summary>Try a routing exercise</summary><p>Pick two hosts on different subnets. Before sending a ping, predict which router will forward the packet. Then check each routing table, including the return route.</p></details>
         <a href="https://github.com/ASHRITH31/MiniNet-IX">Browse the labs ↗</a>
       </article>
       <article class="wide">
         <small>Optical networks · 3D</small>
         <h3>LambdaLab 3D</h3>
         <p>A 3D view of subsea infrastructure and the points of presence where networks connect.</p>
+        <details><summary>Follow a subsea route</summary><p>Start at a landing point, trace the undersea span and find the next point of presence. Consider which connections would need another path if that span went down.</p></details>
         <a href="https://github.com/ASHRITH31/LamdaLab">Explore the project ↗</a>
       </article>
     </div>

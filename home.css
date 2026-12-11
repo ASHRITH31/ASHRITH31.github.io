@@ -70,3 +70,32 @@ footer { padding: 22px; font-size: 13px; }
   section p, ul { font-size: 16px; }
   section a { margin-right: 10px; }
 }
+
+#motion {
+  position: absolute; bottom: 12px; right: 4%; cursor: pointer;
+  background: #fffffff2; color: #173356; border: 1px solid #17335630;
+  border-radius: 24px; padding: 9px 15px; font: 500 13px system-ui;
+}
+details { margin-top: 20px; border-top: 1px solid #8293ad55; }
+summary { padding: 15px 0 4px; font-weight: 600; cursor: pointer; }
+details p, output, label { font-size: 16px; line-height: 1.55; }
+label, output { display: block; margin-top: 14px; }
+select { display: block; max-width: 100%; margin-top: 6px; padding: 10px; font: inherit; border: 1px solid #8995a3; border-radius: 10px; }
+output { color: #214773; background: #eff6ff; border-radius: 14px; padding: 16px; }
+:focus-visible { outline: 3px solid #448df3; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .entered { animation: arrive .58s cubic-bezier(.22,.7,.3,1); }
+  @keyframes arrive {
+    from { opacity: .35; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  article, .actions a, section a { transition: transform .25s ease, box-shadow .25s ease; }
+  @media (hover: hover) {
+    #projects article:hover { transform: translateY(-4px); box-shadow: 0 16px 44px #0a204511; }
+    .actions a:hover, section a:hover { transform: translateY(-2px); }
+  }
+}
+@media (hover: hover) {
+  summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
