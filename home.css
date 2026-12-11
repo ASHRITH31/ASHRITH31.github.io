@@ -35,3 +35,38 @@ canvas { position: absolute; bottom: 0; left: 0; width: 100%; height: clamp(190p
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
 }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; color: #17181c; }
+.wrap { width: min(1080px, 89%); margin: auto; padding: clamp(60px, 8vw, 118px) 0; }
+h2 { font-size: clamp(35px, 5vw, 66px); letter-spacing: -.055em; line-height: 1.08; margin-bottom: 40px; }
+h3 { font-size: clamp(25px, 3vw, 36px); line-height: 1.12; letter-spacing: -.045em; margin-bottom: 12px; }
+section p, ul { font-size: 18px; line-height: 1.55; color: #51545c; max-width: 740px; margin-top: 14px; }
+ul { list-style: none; line-height: 1.9; }
+small, #about h2 { display: block; font-size: 16px; color: #0064bd; font-weight: 600; margin-bottom: 18px; }
+.lead { font-size: clamp(27px, 3.5vw, 46px); line-height: 1.17; letter-spacing: -.04em; max-width: 950px; font-weight: 600; color: inherit; margin-bottom: 25px; }
+#projects, #skills { background: #f5f5f7; }
+.grid, .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+article { background: white; border-radius: 28px; padding: clamp(24px, 4vw, 50px); }
+.wide, .feature { grid-column: 1 / -1; }
+.feature, #contact, footer { background: #071329; color: white; }
+.feature { background: radial-gradient(ellipse at 90% 120%, #1758bb, #071329 65%); align-items: center; }
+.feature p, #contact p, footer { color: #cfdbef; }
+section a { display: inline-block; color: #0064bd; text-decoration: none; margin: 24px 18px 0 0; font-weight: 550; }
+section a:hover { text-decoration: underline; }
+.feature a, .feature small, #contact a { color: #85caff; }
+figure { text-align: center; padding: 24px 0; }
+figure strong { display: block; font-size: clamp(44px, 7vw, 96px); letter-spacing: -.065em; }
+ol { list-style: none; margin-left: 6px; }
+ol li { display: grid; grid-template-columns: 30% 1fr; padding: 0 0 48px 32px; position: relative; }
+ol li:not(:last-child) { border-left: 2px solid #d6e7fa; }
+ol li:last-child { padding-bottom: 0; }
+ol li::before { content: ""; background: #0875db; width: 14px; height: 14px; border-radius: 50%; position: absolute; left: -8px; top: 5px; }
+#contact, footer { text-align: center; }
+#contact p { margin: auto; }
+#contact h2 { margin-bottom: 18px; }
+footer { padding: 22px; font-size: 13px; }
+@media (max-width: 760px) {
+  .grid, .feature, ol li { grid-template-columns: 1fr; }
+  section p, ul { font-size: 16px; }
+  section a { margin-right: 10px; }
+}
